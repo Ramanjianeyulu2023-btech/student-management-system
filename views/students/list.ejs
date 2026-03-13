@@ -1,0 +1,57 @@
+<%- include('../partials/header', { title: 'Students' }) %>
+
+<div class="actions">
+  <a class="btn" href="/students/new">Add Student</a>
+  <form class="search" action="/students" method="GET">
+    <input
+      type="search"
+      name="q"
+      placeholder="Search by name, ID, email, course"
+      value="<%= query || '' %>"
+    />
+    <button class="btn small" type="submit">Search</button>
+  </form>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Student ID</th>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Course</th>
+      <th>Email</th>
+      <th>Enrolled</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (students.length === 0) { %>
+      <tr>
+        <td colspan="8" class="empty">No students yet.</td>
+      </tr>
+    <% } else { %>
+      <% students.forEach((student) => { %>
+        <tr>
+          <td><%= student.id %></td>
+          <td><%= student.studentId || '-' %></td>
+          <td><%= student.firstName %> <%= student.lastName %></td>
+          <td><%= student.age != null ? student.age : '-' %></td>
+          <td><%= student.course || '-' %></td>
+          <td><%= student.email %></td>
+          <td><%= student.enrolledAt %></td>
+          <td class="actions-cell">
+            <a class="btn small view-btn" href="/students/<%= student.id %>">👁 View</a>
+            <a class="btn small edit-btn" href="/students/<%= student.id %>/edit">✏ Edit</a>
+            <form class="inline" action="/students/<%= student.id %>?_method=DELETE" method="POST">
+              <button class="btn danger small delete-btn" type="submit" onclick="return confirm('Delete this student?')">🗑 Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    <% } %>
+  </tbody>
+</table>
+
+<%- include('../partials/footer') %>

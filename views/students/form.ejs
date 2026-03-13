@@ -1,0 +1,40 @@
+<%- include('../partials/header', { title: title }) %>
+
+<form class="form" action="<%= action %>" method="POST">
+  <div class="field">
+    <label for="studentId">Student ID</label>
+    <input id="studentId" name="studentId" placeholder="e.g. S12345" value="<%= student.studentId || '' %>" />
+  </div>
+
+  <div class="field">
+    <label for="firstName">First name</label>
+    <input id="firstName" name="firstName" required value="<%= student.firstName || '' %>" />
+  </div>
+
+  <div class="field">
+    <label for="lastName">Last name</label>
+    <input id="lastName" name="lastName" required value="<%= student.lastName || '' %>" />
+  </div>
+
+  <div class="field">
+    <label for="age">Age</label>
+    <input id="age" type="number" min="0" name="age" value="<%= student.age != null ? student.age : '' %>" />
+  </div>
+
+  <div class="field">
+    <label for="course">Course</label>
+    <input id="course" name="course" value="<%= student.course || '' %>" />
+  </div>
+
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" type="email" name="email" required value="<%= student.email || '' %>" />
+  </div>
+
+  <div class="actions">
+    <button class="btn" type="submit"><%= title %></button>
+    <a class="btn secondary" href="/students">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

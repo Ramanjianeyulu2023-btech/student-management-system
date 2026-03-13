@@ -1,0 +1,28 @@
+<%- include('../partials/header', { title: `${student.firstName} ${student.lastName}` }) %>
+
+<div class="card">
+  <h2><%= student.firstName %> <%= student.lastName %></h2>
+  <dl>
+    <dt>Student ID</dt>
+    <dd><%= student.studentId || '-' %></dd>
+
+    <dt>Age</dt>
+    <dd><%= student.age != null ? student.age : '-' %></dd>
+
+    <dt>Course</dt>
+    <dd><%= student.course || '-' %></dd>
+
+    <dt>Email</dt>
+    <dd><%= student.email %></dd>
+
+    <dt>Enrolled</dt>
+    <dd><%= student.enrolledAt %></dd>
+  </dl>
+
+  <div class="actions">
+    <a class="btn" href="/students/<%= student.id %>/edit">Edit</a>
+    <a class="btn secondary" href="/students">Back</a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
